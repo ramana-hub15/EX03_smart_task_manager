@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Character encoding for proper text display -->
+    <meta charset="UTF-8" />
+
+    <!-- Makes the site responsive on all screen sizes -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO: Page title shown in browser tab -->
+    <title>Task Manager | Stay Organized</title>
+
+    <!-- SEO: Description shown in search results -->
+    <meta
+      name="description"
+      content="A professional Task Manager app to organize your daily to-dos with ease. Add, complete, and delete tasks with a beautiful modern UI."
+    />
+
+    <!-- Google Fonts: Modern typography -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome icons for buttons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <!-- Our custom stylesheet -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- ============================================================
+         BACKGROUND DECORATIONS (animated blobs for visual appeal)
+         ============================================================ -->
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+
+    <!-- ============================================================
+         MAIN APP CONTAINER
+         ============================================================ -->
+    <main class="app-wrapper" role="main">
+      <!-- ---------- APP CARD ---------- -->
+      <div class="app-card">
+
+        <!-- ---- HEADER SECTION ---- -->
+        <header class="app-header">
+          <!-- App icon -->
+          <div class="header-icon" aria-hidden="true">
+            <i class="fas fa-check-double"></i>
+          </div>
+
+          <!-- App title (single h1 for SEO) -->
+          <h1 class="app-title">Task Manager</h1>
+          <p class="app-subtitle">Organize your day, one task at a time</p>
+
+          <!-- Live task statistics bar -->
+          <div class="stats-bar" id="statsBar" role="status" aria-live="polite">
+            <div class="stat-item">
+              <span class="stat-number" id="totalCount">0</span>
+              <span class="stat-label">Total</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-number" id="pendingCount">0</span>
+              <span class="stat-label">Pending</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-number" id="completedCount">0</span>
+              <span class="stat-label">Done</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- ---- INPUT SECTION ---- -->
+        <section class="input-section" aria-label="Add a new task">
+          <div class="input-group">
+            <!-- Task text input -->
+            <input
+              type="text"
+              id="taskInput"
+              class="task-input"
+              placeholder="What do you need to do today?"
+              maxlength="120"
+              autocomplete="off"
+              aria-label="Enter task description"
+            />
+
+            <!-- Add Task button -->
+            <button
+              id="addTaskBtn"
+              class="add-btn"
+              aria-label="Add task"
+              title="Add Task (or press Enter)"
+            >
+              <i class="fas fa-plus" aria-hidden="true"></i>
+              <span>Add Task</span>
+            </button>
+          </div>
+
+          <!-- Validation error message (hidden by default) -->
+          <p class="error-msg" id="errorMsg" role="alert" aria-live="assertive">
+            <i class="fas fa-exclamation-circle" aria-hidden="true"></i>
+            Please enter a task before adding!
+          </p>
+        </section>
+
+        <!-- ---- FILTER TABS ---- -->
+        <nav class="filter-tabs" aria-label="Filter tasks">
+          <button class="filter-btn active" id="filterAll" data-filter="all">
+            All
+          </button>
+          <button class="filter-btn" id="filterPending" data-filter="pending">
+            Pending
+          </button>
+          <button class="filter-btn" id="filterCompleted" data-filter="completed">
+            Completed
+          </button>
+        </nav>
+
+        <!-- ---- TASK LIST SECTION ---- -->
+        <section class="task-list-section" aria-label="Task list">
+          <!-- Unordered list that holds all tasks -->
+          <ul class="task-list" id="taskList" role="list">
+            <!-- Tasks are dynamically injected here by script.js -->
+          </ul>
+
+          <!-- Empty state illustration (shown when no tasks exist) -->
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon" aria-hidden="true">
+              <i class="fas fa-clipboard-list"></i>
+            </div>
+            <h2 class="empty-title">No tasks yet!</h2>
+            <p class="empty-desc">Add your first task above to get started.</p>
+          </div>
+        </section>
+
+        <!-- ---- FOOTER ACTIONS ---- -->
+        <footer class="app-footer">
+          <!-- Clear all completed tasks button -->
+          <button
+            id="clearCompletedBtn"
+            class="clear-btn"
+            aria-label="Clear all completed tasks"
+          >
+            <i class="fas fa-broom" aria-hidden="true"></i>
+            Clear Completed
+          </button>
+        </footer>
+
+      </div>
+      <!-- end .app-card -->
+    </main>
+
+    <!-- Our JavaScript file (loaded at end of body for performance) -->
+    <script src="script.js"></script>
+  </body>
+</html>
